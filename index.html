@@ -109,7 +109,7 @@ body.teach .cap{font-size:17px}
 #stage.enter>*{animation:fadeIn .35s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 dl.ro>div:first-child:not(.w){grid-column:1/-1}dl.ro>div:first-child:not(.w) dd{font-size:40px}dl.ro>div:first-child:not(.w) dt{font-size:14.5px;color:#aeb9c1}
-</style>
+.fsbtn{position:absolute;top:8px;right:calc(var(--pw,312px) + 28px);z-index:7;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid #2a343c;background:rgba(11,15,18,.82);color:#cfd8de;font:600 13px Barlow,sans-serif;cursor:pointer;transition:right .28s ease}.fsbtn:hover{border-color:#7fd0ff;color:#fff}.fsbtn svg{display:block}@media (max-width:900px){.fsbtn{right:10px}.fsbtn span{display:none}}</style>
 </head><body>
 <div id="app">
 <aside id="rail">
@@ -120,7 +120,7 @@ dl.ro>div:first-child:not(.w){grid-column:1/-1}dl.ro>div:first-child:not(.w) dd{
 <main id="main">
 <button id="hL" class="handle" type="button" aria-label="Hide or show the module menu">‹</button>
 <div id="stage"><div class="loading">Loading…</div></div>
-<button id="hR" class="handle" type="button" aria-label="Hide or show the controls">›</button>
+<button id="hR" class="handle" type="button" aria-label="Hide or show the controls">›</button><button id="fsBtn" class="fsbtn" type="button" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
 <section id="panel" aria-live="polite"></section>
 <div id="crumb"></div>
 <div id="tbar"><button type="button" data-a="prev">Previous</button><button type="button" data-a="next" class="go">Next</button><button type="button" data-a="exit">Exit teaching mode</button></div>
@@ -4179,4 +4179,14 @@ three/build/three.module.js:
    *)
 */
 </script>
-</body></html>
+<script>(()=>{const b=document.getElementById("fsBtn");if(!b)return;const d=document,el=d.documentElement,
+req=el.requestFullscreen||el.webkitRequestFullscreen,ex=d.exitFullscreen||d.webkitExitFullscreen,
+cur=()=>d.fullscreenElement||d.webkitFullscreenElement;
+if(!req){b.style.display="none";return}
+const E='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+X='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const upd=()=>{const on=!!cur();b.innerHTML=(on?X:E)+"<span>"+(on?"Exit full screen":"Full screen")+"</span>";b.title=on?"Exit full screen (F or Esc)":"Full screen (F)";b.setAttribute("aria-label",on?"Exit full screen":"Full screen");setTimeout(()=>window.dispatchEvent(new Event("resize")),120)};
+const tog=()=>{try{cur()?ex.call(d):req.call(el)}catch(e){}};
+b.addEventListener("click",tog);d.addEventListener("fullscreenchange",upd);d.addEventListener("webkitfullscreenchange",upd);
+d.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;e.preventDefault();tog()}});
+})()</script></body></html>
